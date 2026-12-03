@@ -1,38 +1,15 @@
 \section{Structural comparison of transition graphs}
 \label{sec:structural}
 
-The previous relations depend on the rule vector. As an alternative, we compare the behavior: on a periodic space of $n$ cells, with $N = |\mathcal{S}|^n$ configurations, we evolve each configuration to obtain the transition graph $G_F$ of the rule. As a parallel method, we consider all the translations of a configuration as a single node (Section~\ref{subsec:quotient}), which yields a quotient graph with approximately $|\mathcal{S}|^n / n$ nodes. We then say that two rules have the same behavior if their transition graphs are isomorphic.
+The previous relations depend on the rule vector. As an alternative, we compare the behavior: on a ring of $n$ cells we evolve each of the $N = |\mathcal{S}|^n$ configurations to obtain the transition graph $G_F$ of the rule and, as a parallel method, the quotient graph by translations (Section~\ref{subsec:quotient}), with approximately $N / n$ nodes. We say that two rules have the same behavior if their transition graphs are isomorphic.
 
-The isomorphism comparison confirms that the ECA rules related by state permutation or mirror have isomorphic graphs, which corroborates that the transition graph represents the similarity between rules. Since this process is computationally expensive, we use the canonical form of the graph: a topological encoding that does not depend on the node labels, so that two graphs are isomorphic if and only if their canonical forms are equal.
+The isomorphism comparison confirms that the ECA rules related by state permutation or mirror have isomorphic graphs, as the exactness of these relations requires. Since this comparison is computationally expensive, we use the canonical form of the graph, an encoding that does not depend on the node labels, so that two graphs are isomorphic if and only if their canonical forms are equal. It is built from the leaves inward: every Garden of Eden configuration receives an empty code, every other node the sorted list of the codes of its predecessors, and every cycle the lexicographically smallest rotation of the codes of its nodes; the canonical form of the graph is the sorted list of the codes of its cycles (Section~\ref{subsec:computation}).
 
-\begin{comment}
-The canonical form is built with Algorithm~\ref{alg:canonnical_form}.
-
-\begin{algorithm}
-\caption{Canonical form of a transition diagram}
-\begin{algorithmic}[1]
-\State Add every Garden of Eden node to a queue $Q$
-\While{$Q$ is not empty}
-    \State Pop $v$ from $Q$ and assign it as code the sorted list of the codes of its predecessors
-    \State Add the code of $v$ to the predecessors of its successor $s(v)$
-    \If{$s(v)$ has no unprocessed predecessors}
-        \State Add $s(v)$ to $Q$
-    \EndIf
-\EndWhile
-\State Encode each cycle (nodes that never entered $Q$) as its lexicographically smallest rotation
-\State \Return the sorted list of the codes of all cycles
-\end{algorithmic}
-\label{alg:canonnical_form}
-\end{algorithm}
-\end{comment}
-
-These methods have some restrictions: the comparison is binary, it is between rules of the same domain, and the result depends on the size $n$ of the space (Figure~\ref{fig:all-methods}). In ECA, the full graph distinguishes 82 classes with 4 cells and a maximum of 85 with 6. From $n = 8$ on, some patterns appear: even $n$ groups \{15,170\}, \{23,178\} and \{77,232\}; $n$ multiple of 4 also groups \{105,150\}; odd $n$ groups \{10,34\}, \{24,46\} and \{136,160\}; $n = 7$ and $n = 23$ group \{60,90\}. Combining an even and an odd size greater than 5 yields the 88 classes. The quotient distinguishes 83 classes with 6 cells and a maximum of 85 with 10; from $n = 7$ on, the number depends only on $n \bmod 4$ (80 classes if $n$ is odd, 85 if $n \equiv 2 \pmod 4$ and 84 if $4 \mid n$), and for every $n \ge 6$ it groups \{12,34\}, \{15,51\} and \{170,204\}.
+These methods have some restrictions: the comparison is binary, it is between rules of the same domain, and the result depends on $n$ (Figure~\ref{fig:all-methods}). We computed all the sizes $n \le 29$; the regularities below are observations on these sizes, not proven for larger rings. In ECA, the full graph distinguishes 82 classes with 4 cells and a maximum of 85 with 6. For $8 \le n \le 29$, the pairs that remain together depend on the parity of $n$ (even $n$ groups \{15,170\}, \{23,178\} and \{77,232\}, and odd $n$ groups \{10,34\}, \{24,46\} and \{136,160\}), and combining an even and an odd size greater than 5 yields the 88 classes. The quotient distinguishes 83 classes with 6 cells and a maximum of 85 with 10; for $7 \le n \le 29$ the number depends only on $n \bmod 4$, and for every $6 \le n \le 29$ it groups \{12,34\}, \{15,51\} and \{170,204\}, the pairs that are exact up to translation (Section~\ref{subsec:neighborhood_reduction}). Using both canonical forms on the same ring distinguishes the 88 behaviors with $n = 6, 10, 12, 14, 18, 22, 24$ and $26$: a single ring of 6 cells is enough.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{all_methods_8_classes_gpu.png}
+\includegraphics[width=0.62\textwidth]{all_methods_8_classes_gpu.png}
 \caption{Number of classes among the 88 representative rules with each method for $n = 1, \dots, 29$.}
 \label{fig:all-methods}
 \end{figure}
-
-Using both canonical forms on the same space distinguishes the 88 behaviors with $n = 6, 10, 12, 14, 18, 22, 24$ and $26$. That is, a single space of 6 cells is enough if both the full graph and its quotient are used.

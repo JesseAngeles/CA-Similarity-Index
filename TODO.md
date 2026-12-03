@@ -1,5 +1,17 @@
 # TODO
 
+## Camera-ready de ASCAT 2027 (correcciones de los revisores, 2026-12-02)
+
+El paper fue aceptado con correcciones (3 reviews). `Paper_en/` ya tiene la versión corregida (12 páginas) y `Paper_en/main_diff.pdf` marca los cambios (latexdiff: azul = nuevo, rojo tachado = borrado). Las secciones nuevas de texto no se pasaron a `Paper/` (español).
+
+Pendiente de confirmar en Mathematica (la PC principal), porque aquí se calculó con un script de Python (`eca.py`, 88 reglas, n = 12, K = 60) que reproduce d(0,8) = 0.0072, la mediana 0.33 y los 4 grupos de k-medoides:
+- Siluetas por grupo (0.88, 0.70, 0.65, -0.08) y el resultado con 5 grupos (separa 18, 54, 90, 122, 126, 146) y jerárquico (aísla 110 y {3, 27}).
+- Fracción de configuraciones fuera de la ventana con n = 12: p > 60 solo en 30 (93.5 %), 45 (22.9 %), 106 (8.2 %); nunca cuentan: 30, 45 (78.8 %), 106 (28.7 %), 122 (21.1 %), 146 (11.1 %), 18 (7.0 %), 126 (6.4 %), 41 (2.3 %).
+- Histograma de (h, p) con n = 12: 83 clases (separa {1, 19}) contra 82 de la masa de atractor.
+- Tiempos y memoria de la Sección 6.1 (tomados de los textos de `eigenvalues_method.nb` y `canonical_form_gpu.nb`).
+
+Para que cupiera en 12 páginas se quitaron las figuras de clases por K (`attractor_mass_classes_combined_gpu.png`), de identificación entre tamaños (`attractor_mass_size_identification.png`) y la proyección MDS de los grupos (`attractor_mass_clusters_n12.png`); sus datos quedaron en el texto y en la Tabla 4. También se quitaron las referencias a sitios web (MathWorld, blog, LifeWiki, tesis de maestría) y se agregaron Wuensche–Lesser 1992, Martin–Odlyzko–Wolfram 1984, Turney 2021, Ceccherini-Silberstein–Coornaert 2010, Castillo-Ramirez–Veliz-Quintero 2026, Kari 2005, Wolfram 1983/1984 y Gardner 1970.
+
 ## Experimentos de la masa de atractor y paper completo en español (hecho el 2026-10-01)
 
 Código en `experimentos_masa_atractor.nb` (se evalúa completo en unos 30 s si existe `cross_domain_am_data.wl`; sin ese archivo recalcula unos 15 min). Resultados en la Sección 6 de `Paper/sections/experiments.tex`; figuras `attractor_mass_size_identification.png` y `attractor_mass_clusters_n12.png` en `exports/` y `Paper/figures/`.

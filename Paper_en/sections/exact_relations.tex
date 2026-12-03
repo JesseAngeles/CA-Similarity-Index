@@ -1,37 +1,41 @@
 \section{Exact relations: Inheritance properties}
 \label{sec:inheritance}
 
-This method extends the well-known equivalence criteria, state permutation and mirror rules, to rules of different spaces. For example, rule 0 always has the same behavior regardless of the number of states, the size of the neighborhood or the dimension. To formalize this, we call the domain of a rule the 3-tuple of dimension, states and neighborhood on which it is defined; two rules belong to the same domain if they share all three elements.
+This method extends the well-known equivalence criteria, state permutation and mirror rules~\cite{li1990_structure,Wuensche1992_atlas,genaro2013_class}, to rules of different spaces. We call the domain of a rule the 3-tuple of dimension, states and neighborhood on which it is defined; two rules belong to the same domain if they share all three elements.
+
+We say that a relation between two rules is \emph{exact} if, for every ring size $n$, their transition graphs (Section~\ref{sec:structural}) are isomorphic, that is, the rules have the same behavior up to a renaming of the configurations; \emph{exact up to translation} if their global functions differ by a translation of the ring, $F_2 = T^c \circ F_1$, so that their quotient graphs by translations (Section~\ref{subsec:quotient}) are isomorphic; and \emph{exact after the first step} if every trajectory of one rule coincides, from the first step on, with a trajectory of the other, so that both rules have the same attractors and the heights differ by at most one.
 
 \subsection{Rules in the same domain}
 \label{subsection:rules_same_domain}
 
-In ECA, state permutation and mirror rules reduce the 256 rules to 88 classes~\cite{genaro2013_class}. Let $\mathcal{A}_1$ and $\mathcal{A}_2$ be two cellular automata in the same domain and $(x_1, \dots, x_m) \in \mathcal{S}^m$ the state of the neighborhood. We say that they are equivalent if one of the following conditions holds:
-\begin{itemize}
-    \item \textbf{State permutation}: there is a bijection $\pi : \mathcal{S} \to \mathcal{S}$ such that
-    \[
-    \mathcal{R}_2(x_1, \dots, x_m) = \pi\left( \mathcal{R}_1\left( \pi^{-1}(x_1), \dots, \pi^{-1}(x_m) \right) \right), \quad \forall (x_1, \dots, x_m) \in \mathcal{S}^m,
-    \]
-    that is, if relabeling the states leaves the structure unchanged. For $\mathcal{S} = \{0, 1\}$, the only non-trivial permutation is $\pi(x) = 1 - x$.
-
-    \item \textbf{Mirror rules}: let $M(x_1, \dots, x_m) = (x_m, \dots, x_1)$ be the reflection of the neighborhood; $\mathcal{A}_2$ is the mirror rule of $\mathcal{A}_1$ if $\mathcal{R}_2 = \mathcal{R}_1 \circ M$. That is, if we reflect the initial configuration, evolve it with $\mathcal{A}_1$ and reflect the result, we obtain the evolution of $\mathcal{A}_2$.
-\end{itemize}
+In ECA, state permutation and mirror rules reduce the 256 rules to 88 classes~\cite{genaro2013_class}. Let $\mathcal{A}_1$ and $\mathcal{A}_2$ be two cellular automata in the same domain and $(x_1, \dots, x_m) \in \mathcal{S}^m$ the state of the neighborhood. \emph{State permutation}: there is a bijection $\pi : \mathcal{S} \to \mathcal{S}$ such that $\mathcal{R}_2(x_1, \dots, x_m) = \pi\left( \mathcal{R}_1\left( \pi^{-1}(x_1), \dots, \pi^{-1}(x_m) \right) \right)$ for every neighborhood, that is, relabeling the states leaves the structure unchanged; for $\mathcal{S} = \{0, 1\}$, the only non-trivial permutation is $\pi(x) = 1 - x$. \emph{Mirror rules}: $\mathcal{R}_2 = \mathcal{R}_1 \circ M$, where $M(x_1, \dots, x_m) = (x_m, \dots, x_1)$ is the reflection of the neighborhood. Both relations are exact: the relabeling of the states and the reflection of the ring are bijections $\Pi$ of $\mathcal{C}$ with $F_2 = \Pi \circ F_1 \circ \Pi^{-1}$. With an even number of neighbors, however, the reflected neighborhood is not the original one: with $m = 2$, the reflection of $(i-1, i)$ is $(i, i+1)$, so the mirror rule is the reflected rule composed with a translation and the relation is only exact up to translation.
 
 \subsection{State reduction}
 
-Let $\mathcal{A}$ be a cellular automaton and $a \in \mathcal{S}$ one of its states. State reduction is possible when:
-\begin{enumerate}
-    \item State $a$ is never produced by the rule: $\mathcal{R}(x_1, \dots, x_m) \neq a, \; \forall (x_1, \dots, x_m) \in \mathcal{S}^m$.
-    \item Every neighborhood that contains state $a$ always produces the same state $b$: $\mathcal{R}(x_1, \dots, x_m) = b$ if $x_j = a$ for some $j$.
-\end{enumerate}
-Then the reduced automaton is $\mathcal{A}' = (\mathcal{L}, \mathcal{S}', \mathcal{N}, \mathcal{R}')$ with $\mathcal{S}' = \mathcal{S} \setminus \{a\}$ and $\mathcal{R}'$ the restriction of $\mathcal{R}$ to $\mathcal{S}'^m$. Since state $a$ is never produced, it can only appear in the initial condition, and since every neighborhood that contains it produces $b$, it disappears in the first step; from then on, the evolution of $\mathcal{A}$ is exactly that of $\mathcal{A}'$. Conversely, every rule with $q$ states can be extended to $q + 1$ states by adding a new state that is never produced and that sends every neighborhood in which it appears to 0.
+State reduction of a state $a \in \mathcal{S}$ is possible when $a$ is never produced by the rule, $\mathcal{R}(x_1, \dots, x_m) \neq a$ for every neighborhood, and every neighborhood that contains $a$ produces the same state $b$. Then the reduced automaton is $\mathcal{A}' = (\mathcal{L}, \mathcal{S} \setminus \{a\}, \mathcal{N}, \mathcal{R}')$ with $\mathcal{R}'$ the restriction of $\mathcal{R}$. Since $a$ is never produced, it can only appear in the initial condition, and since every neighborhood that contains it produces $b$, it disappears in the first step; from then on, the evolution of $\mathcal{A}$ is exactly that of $\mathcal{A}'$. The relation is therefore exact after the first step, but not exact: the transition graph of $\mathcal{A}$ is that of $\mathcal{A}'$ with $|\mathcal{S}|^n - (|\mathcal{S}| - 1)^n$ additional Garden of Eden configurations attached to it. Conversely, every rule with $q$ states can be extended to $q + 1$ states by adding a new state that is never produced and that sends every neighborhood in which it appears to 0. In ECA only rule 0 (and 255, by permutation) admits the reduction, so it does not merge classes of ECA; it matters for the 3-state rules of Section~\ref{subsec:cross-domain}.
 
 \subsection{Neighborhood reduction}
+\label{subsec:neighborhood_reduction}
 
-Neighborhood reduction is possible when the state of a neighbor does not affect the transition, that is, there is an index $j$ such that
-\[
-\mathcal{R}(x_1, \dots, x_j, \dots, x_m) = \mathcal{R}(x_1, \dots, x_j', \dots, x_m), \quad \forall (x_1, \dots, x_m) \in \mathcal{S}^m, \; \forall x_j' \in \mathcal{S}.
-\]
-Then the reduced automaton is $\mathcal{A}' = (\mathcal{L}, \mathcal{S}, \mathcal{N}', \mathcal{R}')$ with $\mathcal{N}' = \mathcal{N} \setminus \{\vec{v}_j\}$. If the removed neighbor is not at one of the ends, the neighborhood is adjusted so that it is contiguous with $m - 1$ cells, under the hypothesis that the distance between the neighbors only transforms the space of the evolution and not the behavior.
+Neighborhood reduction is possible when the state of a neighbor $\vec{v}_j$ does not affect the transition: $\mathcal{R}(x_1, \dots, x_j, \dots, x_m) = \mathcal{R}(x_1, \dots, x_j', \dots, x_m)$ for every neighborhood and every $x_j' \in \mathcal{S}$. Removing $\vec{v}_j$ and keeping the other neighbors at their positions gives $\mathcal{A}' = (\mathcal{L}, \mathcal{S}, \mathcal{N}', \mathcal{R}')$ with $\mathcal{N}' = (\vec{v}_1, \dots, \vec{v}_{j-1}, \vec{v}_{j+1}, \dots, \vec{v}_m)$ and $\mathcal{R}'$ the restriction of $\mathcal{R}$; both automata have the same global function, so this step is exact, and removing every such neighbor leaves the minimal memory set of the rule~\cite{Ceccherini2010_groups,Castillo2026_minimal}. To relate $\mathcal{A}'$ with the rules of the standard domain with $m - 1$ neighbors, however, we renumber $\mathcal{R}'$ on the standard neighborhood: the centered one if $m - 1$ is odd and $(i-1, i)$ if $m - 1 = 2$. When $\mathcal{N}'$ is contiguous, this only composes $\mathcal{A}'$ with a translation, so the relation is exact up to translation; for example, rule 170, the shift $\sigma_i(t+1) = \sigma_{i+1}(t)$, is identified with rule 204, the identity. When $\mathcal{N}'$ has a gap, as in the ECA that depend only on $\sigma_{i-1}$ and $\sigma_{i+1}$ (rule 90), the renumbered rule has a different global function. On a ring of odd size, $i \mapsto 2i$ is a bijection of $\mathbb{Z}_n$ that sends the neighborhood $(i-1, i+1)$ to the contiguous one $(i-s, i-s+1)$ with $s = (n+1)/2$, so the two rules are conjugate by a permutation of the cells and a translation, and the relation is still exact up to translation. On a ring of even size, the cells of even and odd position form two independent rings of $n/2$ cells and the behavior changes: rule 90 is then four-to-one, whereas the two-neighbor rule $x_1 \oplus x_2$ is two-to-one.
 
-Applying these four relations iteratively builds a relation graph between rules of different domains, whose connected components are the equivalence classes; in ECA, 81 classes remain. Although this classification is still binary, it serves as a reference to validate the following methods.
+Applying these four relations iteratively builds a relation graph between rules of different domains, whose connected components are the classes; in ECA, 81 classes remain (Table~\ref{tab:81}). The seven merges with respect to the 88 classes all come from neighborhood reduction: \{15, 51\}, \{170, 204\} and \{12, 34\} are exact up to translation, whereas \{3, 5\}, \{60, 90\}, \{136, 160\} and the union of 10 with \{12, 34\} close a gap and are exact up to translation only on odd rings. Although this classification is still binary, it serves as a reference to validate the following methods: the 88 classes for the full graph and the 81 classes for the quotient graph on odd rings.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{*{12}{l}}
+\hline
+0 & 1 & 2 & 3, 5 & 4 & 6 & 7 & 8 & 9 & 10, 12, 34 & 11 & 13 \\
+14 & 15, 51 & 18 & 19 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 \\
+30 & 32 & 33 & 35 & 36 & 37 & 38 & 40 & 41 & 42 & 43 & 44 \\
+45 & 46 & 50 & 54 & 56 & 57 & 58 & 60, 90 & 62 & 72 & 73 & 74 \\
+76 & 77 & 78 & 94 & 104 & 105 & 106 & 108 & 110 & 122 & 126 & 128 \\
+130 & 132 & 134 & 136, 160 & 138 & 140 & 142 & 146 & 150 & 152 & 154 & 156 \\
+162 & 164 & 168 & 170, 204 & 172 & 178 & 184 & 200 & 232 & & & \\
+\hline
+\end{tabular}
+\caption{The 81 classes of the ECA under the four relations, each given by the representatives (smallest rule numbers) of the 88 classes~\cite{genaro2013_class} that it contains.}
+\label{tab:81}
+\end{table}
